@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serena — Beachside Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="brand" data-nav="home">
+      <span class="brand-arch">⌒</span>
+      <span class="brand-text">Serena</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-nav="home">Home</a>
+      <a href="#search" class="nav-link" data-nav="search">Search Events</a>
+
+      <div class="nav-dropdown">
+        <button class="nav-link nav-dropdown-btn" data-nav="book">Book an Event ▾</button>
+        <div class="nav-dropdown-menu">
+          <button class="dd-item" data-booktab="food">Food</button>
+          <button class="dd-item" data-booktab="drinks">Drinks</button>
+          <button class="dd-item" data-booktab="themes">Themes</button>
+        </div>
+      </div>
+
+      <a href="#managers" class="nav-link" data-nav="managers">Book an Event Manager</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="icon-btn" id="searchToggle" title="Quick search" aria-label="Quick search">
+        <svg viewBox="0 0 24 24" width="19" height="19"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="15.3" y1="15.3" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      <!-- Logged-out state -->
+      <button class="btn btn-outline" id="loginOpenBtn">Log In</button>
+
+      <!-- Logged-in state (hidden until "login") -->
+      <div class="profile-wrap hidden" id="profileWrap">
+        <button class="profile-pill" id="profileToggle">
+          <span class="profile-avatar">G</span>
+          <span class="profile-hello">Hi, <strong id="profileName">Gayatri</strong></span>
+          <span class="hamburger">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <div class="profile-menu" id="profileMenu">
+          <div class="profile-menu-section">
+            <p class="profile-menu-label">My Account</p>
+            <button class="profile-menu-item" data-nav="dashboard">Dashboard</button>
+            <button class="profile-menu-item" data-nav="mybookings">My Bookings</button>
+            <button class="profile-menu-item" data-nav="mybookings">Cancel a Booking</button>
+            <button class="profile-menu-item" data-nav="profile">Profile Settings</button>
+          </div>
+          <div class="profile-menu-section admin-only hidden" id="adminMenuSection">
+            <p class="profile-menu-label">Admin</p>
+            <button class="profile-menu-item" data-nav="admin">Admin Dashboard</button>
+            <button class="profile-menu-item" data-nav="admin">Manage Events</button>
+            <button class="profile-menu-item" data-nav="admin">Manage Categories</button>
+            <button class="profile-menu-item" data-nav="admin">All Bookings</button>
+            <button class="profile-menu-item" data-nav="admin">Manage Users</button>
+          </div>
+          <button class="profile-menu-item logout" id="logoutBtn">Log Out</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-collage">
+      <div class="hero-arch hero-arch-main">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop" alt="Beachside venue at golden hour">
+      </div>
+      <div class="hero-arch hero-arch-side hero-arch-a">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop" alt="Wedding reception seating by the shore">
+      </div>
+      <div class="hero-arch hero-arch-side hero-arch-b">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=800&auto=format&fit=crop" alt="Beach lounge seating area">
+      </div>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">Est. on the shoreline</p>
+      <h1>Where the tide keeps <em>every</em> celebration.</h1>
+      <p class="hero-sub">Serena is a beachfront estate built for engagements, weddings, proposals and parties — book the venue, the menu, and the manager in one place.</p>
+      <div class="hero-cta">
+        <a href="#search" class="btn btn-primary" data-nav="search">Explore Upcoming Events</a>
+        <a href="#book" class="btn btn-ghost" data-nav="book">Plan My Event</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAST EVENTS -->
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">The archive</p>
+      <h2>Evenings we've already hosted</h2>
+    </div>
+    <div class="gallery-grid" id="pastEventsGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section stats-section">
+    <div class="stats-row" id="statsRow"><!-- injected by JS --></div>
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <section class="section quick-section">
+    <div class="section-head">
+      <p class="eyebrow">Jump right in</p>
+      <h2>Quick access</h2>
+    </div>
+    <div class="quick-grid" id="quickGrid"><!-- injected by JS --></div>
+  </section>
+
+</section>
+
+<!-- ============ SEARCH ============ -->
+<section class="page" id="page-search">
+  <div class="section-head narrow">
+    <p class="eyebrow">Find your date</p>
+    <h2>Search events</h2>
+    <p class="section-sub">Filter by occasion to see themes, pricing and the managers who run them.</p>
+  </div>
+
+  <div class="search-bar-wrap">
+    <input type="text" id="eventSearchInput" placeholder="Search by event name, e.g. “Rina & Dev's Engagement”">
+    <div class="filter-chip-row" id="filterChipRow"><!-- injected by JS --></div>
+  </div>
+
+  <div class="event-list-grid" id="eventListGrid"><!-- injected by JS --></div>
+</section>
+
+<!-- ============ BOOK AN EVENT ============ -->
+<section class="page" id="page-book">
+  <div class="section-head narrow">
+    <p class="eyebrow">Build the day</p>
+    <h2>Book an event</h2>
+    <p class="section-sub">Choose food, drinks and a theme — every price shown is per serving so your total scales with your guest count.</p>
+  </div>
+
+  <div class="book-tabs" id="bookTabs">
+    <button class="book-tab active" data-tab="food">Food</button>
+    <button class="book-tab" data-tab="drinks">Drinks</button>
+    <button class="book-tab" data-tab="themes">Themes</button>
+  </div>
+
+  <div class="book-panel-grid" id="bookPanelGrid"><!-- injected by JS --></div>
+</section>
+
+<!-- ============ MANAGERS ============ -->
+<section class="page" id="page-managers">
+  <div class="section-head narrow">
+    <p class="eyebrow">The people behind the day</p>
+    <h2>Book an event manager</h2>
+    <p class="section-sub">Every manager listed here has run events at Serena before. Compare ratings and reach out directly.</p>
+  </div>
+  <div class="manager-grid" id="managerGrid"><!-- injected by JS --></div>
+</section>
+
+<!-- ============ DASHBOARD (user, demo) ============ -->
+<section class="page" id="page-dashboard">
+  <div class="section-head narrow">
+    <p class="eyebrow">Welcome back</p>
+    <h2 id="dashboardGreeting">Your dashboard</h2>
+  </div>
+  <div class="dash-grid" id="userDashGrid"><!-- injected by JS --></div>
+</section>
+
+<!-- ============ MY BOOKINGS ============ -->
+<section class="page" id="page-mybookings">
+  <div class="section-head narrow">
+    <p class="eyebrow">Your calendar with us</p>
+    <h2>My bookings</h2>
+  </div>
+  <div class="booking-list" id="myBookingsList"><!-- injected by JS --></div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="page" id="page-profile">
+  <div class="section-head narrow">
+    <p class="eyebrow">Your details</p>
+    <h2>Profile settings</h2>
+  </div>
+  <form class="profile-form" id="profileForm">
+    <label>Full name
+      <input type="text" value="Gayatri Sahoo" id="pfName">
+    </label>
+    <label>Email
+      <input type="email" value="gayatri@example.com" id="pfEmail">
+    </label>
+    <label>Phone
+      <input type="tel" value="+91 98765 43210" id="pfPhone">
+    </label>
+    <label>City
+      <input type="text" value="Bhubaneswar" id="pfCity">
+    </label>
+    <button type="submit" class="btn btn-primary">Save changes</button>
+  </form>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="page" id="page-admin">
+  <div class="section-head narrow">
+    <p class="eyebrow">Control room</p>
+    <h2>Admin dashboard</h2>
+  </div>
+  <div class="stats-row admin-stats" id="adminStatsRow"><!-- injected by JS --></div>
+
+  <div class="admin-panel">
+    <div class="admin-panel-head">
+      <h3>All events</h3>
+      <button class="btn btn-primary btn-small" id="addEventBtn">+ Add new event</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="adminEventsTable"><!-- injected by JS --></table>
+    </div>
+  </div>
+
+  <div class="admin-panel">
+    <div class="admin-panel-head">
+      <h3>Pending registrations</h3>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table" id="adminBookingsTable"><!-- injected by JS --></table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-arch">⌒</span> Serena
+      <p>A beachfront address for engagements, weddings, proposals &amp; parties.</p>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <p class="footer-label">Explore</p>
+        <a data-nav="home" href="#home">Home</a>
+        <a data-nav="search" href="#search">Search Events</a>
+        <a data-nav="book" href="#book">Book an Event</a>
+        <a data-nav="managers" href="#managers">Event Managers</a>
+      </div>
+      <div>
+        <p class="footer-label">Visit</p>
+        <p>Puri–Konark Marine Drive<br>Odisha, India</p>
+        <p>hello@serena.example</p>
+      </div>
+    </div>
+  </div>
+  <p class="footer-fine">© 2026 Serena. A student project prototype.</p>
+</footer>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal login-modal">
+    <button class="modal-close" id="loginCloseBtn" aria-label="Close">✕</button>
+    <p class="eyebrow">Welcome</p>
+    <h3>Log in to Serena</h3>
+
+    <div class="login-role-tabs">
+      <button class="role-tab active" data-role="user">I'm a guest</button>
+      <button class="role-tab" data-role="admin">I'm an admin</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email
+        <input type="email" placeholder="you@example.com" required>
+      </label>
+      <label>Password
+        <input type="password" placeholder="••••••••" required>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Log in</button>
+    </form>
+    <p class="modal-fine">New here? <a href="#" id="showSignup">Create an account</a></p>
+  </div>
+</div>
+
+<!-- ============ THEME / EVENT TYPE MODAL ============ -->
+<div class="modal-overlay" id="themeOverlay">
+  <div class="modal theme-modal">
+    <button class="modal-close" id="themeCloseBtn" aria-label="Close">✕</button>
+    <p class="eyebrow" id="themeModalEyebrow">Occasion</p>
+    <h3 id="themeModalTitle">Marriage themes</h3>
+    <div class="theme-grid" id="themeGrid"><!-- injected --></div>
+    <button class="theme-custom-btn" id="customThemeBtn">+ Build a custom theme instead</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
